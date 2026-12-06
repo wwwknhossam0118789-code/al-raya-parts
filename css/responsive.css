@@ -312,3 +312,44 @@
     font-size: 0.82rem;
   }
 }
+@media (max-width: 768px) {
+  .container {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+
+  .hero-content > div,
+  .hero-hud-card {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .hero-tag {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.5;
+  }
+
+  .hero-title,
+  .hero-desc,
+  .section-title,
+  .section-subtitle,
+  .card-title,
+  .card-text,
+  .hud-row {
+    padding-left: 4px;
+    padding-right: 4px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .hero-trust {
+    margin-bottom: 16px;
+    padding-bottom: 76px;
+  }
+
+  .floating-wa {
+    bottom: 16px;
+    right: 16px;
+  }
+}
