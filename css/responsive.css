@@ -1,0 +1,40 @@
+@media (max-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    right: 0;
+    width: 100%;
+    background: var(--bg-carbon);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 2px solid var(--primary-orange);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-actions .btn-secondary {
+    display: none;
+  }
+  .mobile-toggle {
+    display: block;
+  }
+  .hero-trust {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
