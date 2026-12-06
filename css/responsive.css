@@ -273,3 +273,70 @@
     font-size: 0.82rem;
   }
 }
+@media (max-width: 768px) {
+  .navbar .nav-inner {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 64px !important;
+    padding: 10px 4px !important;
+    gap: 8px !important;
+  }
+
+  .navbar .brand-logo {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 52px) !important;
+  }
+
+  .navbar .mobile-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 1.25rem !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .navbar .nav-actions {
+    display: none !important;
+  }
+
+  .hero-content,
+  .hero-content > div,
+  .section-header,
+  .section-header > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: right !important;
+  }
+
+  .hero-tag {
+    display: inline-flex !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .hero-desc {
+    max-width: 100% !important;
+  }
+
+  .trust-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 14px;
+    border-radius: 8px;
+    border-right: 3px solid var(--primary-orange);
+  }
+}
