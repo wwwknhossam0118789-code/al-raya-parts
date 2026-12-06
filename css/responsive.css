@@ -15,31 +15,34 @@
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
-    padding-bottom: 78px;
+    padding-bottom: 84px;
   }
 
   .container {
     width: 100%;
     max-width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
   .section {
-    padding: 40px 0;
-  }
-
-  .page-banner {
     padding: 36px 0;
   }
 
+  .page-banner {
+    padding: 32px 0;
+  }
+
   .page-banner h1 {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
   }
 
   /* الهيدر والنافبار */
-  #navbar-placeholder {
+  #navbar-placeholder,
+  .navbar,
+  .navbar nav {
     width: 100%;
+    max-width: 100%;
   }
 
   .navbar .nav-inner {
@@ -48,9 +51,8 @@
     align-items: center;
     justify-content: space-between;
     min-height: 64px;
-    height: auto;
     padding: 10px 0;
-    gap: 10px;
+    gap: 8px;
   }
 
   .navbar .brand-logo {
@@ -81,41 +83,38 @@
     text-overflow: ellipsis;
   }
 
-  /* إظهار nav-actions لظهور زر القائمة وإخفاء أزرار الديسكتوب فقط */
   .navbar .nav-actions {
-    display: flex !important;
+    display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
   }
 
   .navbar .nav-actions .btn {
-    display: none !important;
+    display: none;
   }
 
   .navbar .mobile-toggle {
-    display: inline-flex !important;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    visibility: visible !important;
-    opacity: 1 !important;
-    flex-shrink: 0;
     padding: 6px 11px;
     font-size: 1.25rem;
+    flex-shrink: 0;
   }
 
   .navbar nav {
     order: 3;
     flex-basis: 100%;
-    width: 100%;
   }
 
   .navbar .nav-links {
     display: none;
     width: 100%;
     flex-direction: column;
-    gap: 8px;
-    padding: 14px;
+    align-items: stretch;
+    gap: 6px;
+    padding: 12px 14px;
     margin-top: 8px;
     background: var(--bg-carbon);
     border-radius: var(--radius-sm);
@@ -134,40 +133,40 @@
   }
 
   .hero-content {
-    padding: 32px 0;
-    gap: 24px;
+    padding: 28px 0;
+    gap: 20px;
   }
 
   .hero-title {
-    font-size: 1.7rem;
+    font-size: 1.65rem;
     line-height: 1.3;
   }
 
   .hero-desc {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
   }
 
-  #home-quick-search {
+  .home-quick-search {
     flex-direction: column;
-    max-width: 100% !important;
+    max-width: 100%;
     width: 100%;
   }
 
-  #home-quick-search input,
-  #home-quick-search button {
+  .home-quick-search input,
+  .home-quick-search button {
     width: 100%;
-    min-width: 0 !important;
+    min-width: 0;
   }
 
   .hero-btns {
     flex-direction: column;
     gap: 10px;
     width: 100%;
+    margin-bottom: 24px;
   }
 
   .hero-btns .btn {
     width: 100%;
-    white-space: normal;
     text-align: center;
     height: auto;
     min-height: 44px;
@@ -179,7 +178,17 @@
     gap: 12px;
   }
 
-  /* الكروت وأزرارها */
+  .hero-hud-card {
+    padding: 18px;
+  }
+
+  .hud-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  /* الكروت والنماذج والفوتر */
   .cards-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -191,7 +200,8 @@
     gap: 8px;
   }
 
-  .card-footer > :only-child {
+  .card-footer > :only-child,
+  .card-footer .add-quote-btn {
     grid-column: 1 / -1;
   }
 
@@ -208,49 +218,19 @@
     text-align: center;
   }
 
-  .card-footer .add-quote-btn {
-    grid-column: 1 / -1;
-  }
-
-  /* الفورم والحقول */
   .form-panel {
     padding: 16px;
-    width: 100%;
-    max-width: 100%;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
     gap: 14px;
-    width: 100%;
   }
 
-  .form-group,
-  .form-group.full {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .form-control,
-  input,
-  select,
-  textarea {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin: 0;
+  .form-control {
     font-size: 16px;
-    border-radius: 10px;
   }
 
-  .form-panel .btn,
-  form .btn,
-  form button[type="submit"] {
-    width: 100%;
-  }
-
-  /* الفلاتر والمعرض والفوتر */
   .brands-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -273,11 +253,11 @@
   }
 
   .details-main-box {
-    height: 260px;
+    height: 250px;
   }
 
   .amazon-modal-stage {
-    height: 270px;
+    height: 260px;
   }
 
   .footer-grid {
@@ -285,7 +265,6 @@
     gap: 24px;
   }
 
-  /* الأزرار العائمة */
   .floating-wa {
     bottom: 14px;
     right: 14px;
