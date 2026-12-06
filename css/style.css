@@ -1429,3 +1429,68 @@ iframe {
     min-width: 0;
   }
 }
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  form,
+  .form-group,
+  .field,
+  .input-group,
+  .row,
+  .grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  input,
+  select,
+  textarea,
+  .form-control {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+
+  label {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    text-align: right;
+    margin-bottom: 4px;
+  }
+
+  input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .whatsapp-float,
+  [class*="whatsapp"] {
+    bottom: 14px;
+    right: 14px;
+    left: auto;
+    padding: 10px 14px;
+    font-size: 14px;
+    z-index: 999;
+  }
+
+  body {
+    padding-bottom: 80px;
+  }
+}
