@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اطلب قطعة غيار | شركة الراية</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a> / <span>طلب قطعة غيار</span></div>
+      <h1>نموذج طلب تسعير وتوفر قطعة غيار</h1>
+      <p style="color:#D4D4D8;">سجل بيانات المعدة والقطعة المطلوبة وسيتواصل معك فريق المبيعات بالتوفر والسعر.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="form-panel">
+        <form class="raya-frontend-form form-grid">
+          <div class="form-group">
+            <label>الاسم بالكامل / اسم الشركة *</label>
+            <input type="text" class="form-control" placeholder="أدخل اسمك أو اسم شركة المقاولات" required />
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف / واتساب *</label>
+            <input type="tel" class="form-control mono-input" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label>ماركة المعدة *</label>
+            <select class="form-control" required>
+              <option value="">اختر الماركة...</option>
+              <option>VOLVO</option>
+              <option>DOOSAN</option>
+              <option>HYUNDAI</option>
+              <option>SAMSUNG</option>
+              <option>DAEWOO</option>
+              <option>KOMATSU</option>
+              <option>CATERPILLAR</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>موديل المعدة *</label>
+            <input type="text" class="form-control mono-input" placeholder="مثال: EC210 / DH220-5 / R210-7" required />
+          </div>
+          <div class="form-group">
+            <label>اسم القطعة المطلوبة *</label>
+            <input type="text" id="part-name" class="form-control" placeholder="مثال: طقم سيل بستم البوم" required />
+          </div>
+          <div class="form-group">
+            <label>رقم القطعة (Part Number / SKU إن وجد)</label>
+            <input type="text" id="part-number" class="form-control mono-input" placeholder="K7SP36 / 2713-1059L" />
+          </div>
+          <div class="form-group full">
+            <label>إرفاق صورة القطعة أو البليتة (اختياري)</label>
+            <input type="file" class="form-control" style="padding-top:9px;" accept="image/*" />
+          </div>
+          <div class="form-group full">
+            <label>ملاحظات إضافية أو الكمية المطلوبة</label>
+            <textarea class="form-control" placeholder="اكتب أي تفاصيل فنية إضافية عن القطعة أو عنوان الشحن..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary" style="width:100%;">إرسال طلب التسعير</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("fromQuote") !== "1" || typeof getQuoteList !== "function") return;
+
+    const quoteItems = getQuoteList();
+    if (!quoteItems.length) return;
+
+    const lines = quoteItems
+      .map((item, idx) => {
+        const qty = Number(item.qty) || 1;
+        const brandPart = item.brand ? ` (${item.brand})` : "";
+        return `${idx + 1}. ${item.name}${brandPart} — SKU: ${item.sku} — الكمية: ${qty}`;
+      })
+      .join("\n");
+
+    const partInput =
+      document.querySelector('input[name="part"], input[name="partName"], #part-name, #part');
+    if (partInput && !partInput.value) {
+      partInput.value = `مقايسة (${quoteItems.length} أصناف)`;
+    }
+
+    const notesField = document.querySelector(
+      'textarea[name="notes"], textarea[name="message"], textarea[name="details"], textarea'
+    );
+    if (notesField) {
+      const prefix = notesField.value.trim() ? notesField.value.trim() + "\n\n" : "";
+      if (!notesField.value.includes("SKU:")) {
+        notesField.value = `${prefix}قائمة الأصناف المطلوبة:\n${lines}`;
+      }
+    }
+  });
+  </script>
+</body>
+</html>

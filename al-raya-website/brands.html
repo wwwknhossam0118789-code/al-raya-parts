@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العلامات التجارية | شركة الراية</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a> / <span>العلامات التجارية</span></div>
+      <h1>الماركات والمعدات المتوافقة</h1>
+      <p style="color:#D4D4D8;">نوفر قطع غيار متوافقة مع أشهر ماركات الحفارات واللوادر الكورية والعالمية.</p>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="cards-grid" id="brands-container"></div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("brands-container");
+      if (container && typeof RAYA_BRANDS !== "undefined") {
+        container.innerHTML = RAYA_BRANDS.map(b => `
+          <div class="industrial-card tilt-3d">
+            <div class="card-media" style="height:130px;">
+              <span style="font-family:var(--font-mono); font-size:1.75rem; font-weight:800; color:var(--secondary-navy); letter-spacing:0.06em;">${b.name}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">قطع غيار ${b.ar} (${b.name})</h3>
+              <p class="card-text">${b.focus}</p>
+              <div class="card-footer">
+                <a href="products.html" class="btn btn-outline" style="width:100%;">استعراض القطع المتاحة</a>
+              </div>
+            </div>
+          </div>
+        `).join("");
+        init3DTiltCards();
+      }
+    });
+  </script>
+</body>
+</html>
