@@ -281,3 +281,29 @@
     font-size: 0.82rem;
   }
 }
+@media (max-width: 768px) {
+  .navbar .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .navbar .nav-actions a[href*="wa.me"] {
+    display: none;
+  }
+
+  .navbar .nav-actions a[href="request-part.html"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .hero-trust {
+    padding-bottom: 56px;
+  }
+}
