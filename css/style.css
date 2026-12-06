@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap');
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -226,7 +228,7 @@ ul {
 .mobile-toggle {
   display: none;
   background: transparent;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
   font-size: 1.4rem;
   padding: 6px 12px;
@@ -260,7 +262,7 @@ ul {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 25% 50%, rgba(255, 121, 0, 0.14), transparent 55%),
-              linear-gradient(90deg, rgba(21,21,21,0.35) 0%, rgba(21,21,21,0.92) 65%);
+              linear-gradient(90deg, rgba(21, 21, 21, 0.35) 0%, rgba(21, 21, 21, 0.92) 65%);
   z-index: 2;
   pointer-events: none;
 }
@@ -319,7 +321,7 @@ ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  border-top: 1px solid rgba(255,255,255,0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 24px;
 }
 
@@ -340,7 +342,7 @@ ul {
   border: 1px solid rgba(255, 121, 0, 0.35);
   border-radius: var(--radius-md);
   padding: 24px;
-  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
   transform-style: preserve-3d;
   transition: transform 0.2s ease-out;
   width: 100%;
@@ -351,7 +353,7 @@ ul {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 12px;
   margin-bottom: 16px;
 }
@@ -383,7 +385,7 @@ ul {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0, 0, 0, 0.35);
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   border-right: 3px solid var(--primary-orange);
@@ -760,7 +762,7 @@ textarea.form-control {
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 20px;
   display: flex;
   justify-content: space-between;
@@ -792,7 +794,7 @@ textarea.form-control {
   padding: 16px 24px;
   border-radius: var(--radius-md);
   border-right: 4px solid var(--primary-orange);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
   z-index: 2000;
   transform: translateY(120%);
   transition: transform 0.35s ease;
@@ -1190,9 +1192,7 @@ textarea.form-control {
   color: #ffffff;
 }
 
-/* =========================================================
-   MOBILE RESPONSIVE (Amazon / Noon Mobile Store Style)
-   ========================================================= */
+/* Mobile Layout Adjustments */
 @media (max-width: 900px) {
   .hero-content,
   .details-layout,
@@ -1228,7 +1228,7 @@ textarea.form-control {
   }
 
   .container {
-    padding: 0 14px;
+    padding: 0 16px;
   }
 
   .section {
@@ -1243,61 +1243,18 @@ textarea.form-control {
     font-size: 1.6rem;
   }
 
-  /* الهيدر: سطر علوي ثابت والقائمة تفتح تحته */
-  .navbar .nav-inner {
-    display: flex;
+  .nav-inner {
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
     min-height: 64px;
-    height: auto;
     padding: 10px 0;
-    gap: 10px;
   }
 
-  .navbar .brand-logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1 1 auto;
-    min-width: 0;
-    max-width: calc(100% - 56px);
-  }
-
-  .navbar .brand-text {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .navbar .brand-text h1 {
+  .brand-text h1 {
     font-size: 1.1rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
-  .navbar .brand-text span {
+  .brand-text span {
     font-size: 0.7rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .navbar .nav-actions {
-    display: none;
-  }
-
-  .navbar .mobile-toggle {
-    display: inline-flex;
-    flex: 0 0 auto;
-    padding: 6px 11px;
-    font-size: 1.25rem;
-  }
-
-  .navbar .nav-links {
-    flex-basis: 100%;
-    width: 100%;
   }
 
   .hero {
@@ -1324,10 +1281,6 @@ textarea.form-control {
 
   .hero-btns .btn {
     width: 100%;
-    white-space: normal;
-    text-align: center;
-    height: auto;
-    padding: 10px 14px;
   }
 
   .hero-trust {
@@ -1335,34 +1288,6 @@ textarea.form-control {
     gap: 12px;
   }
 
-  /* كروت المنتجات وأزرارها */
-  .cards-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .card-footer {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .card-footer .btn,
-  .card-footer a,
-  .card-footer button {
-    width: 100%;
-    min-height: 40px;
-    padding: 8px 10px;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    text-align: center;
-  }
-
-  .card-footer .add-quote-btn {
-    grid-column: 1 / -1;
-  }
-
-  /* ضبط الفورم بالكامل جوه عرض الشاشة */
   .form-panel {
     padding: 16px;
   }
@@ -1372,29 +1297,13 @@ textarea.form-control {
     gap: 14px;
   }
 
-  .form-group,
-  .form-group.full {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .form-control,
-  input,
-  select,
-  textarea {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin: 0;
+  .form-control {
     font-size: 16px;
-    border-radius: 10px;
   }
 
-  .form-panel .btn,
-  form .btn,
-  form button[type="submit"] {
-    width: 100%;
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .brands-grid {
@@ -1426,7 +1335,6 @@ textarea.form-control {
     height: 270px;
   }
 
-  /* فصل زر الواتساب عن زر قائمة التسعير */
   .floating-wa {
     bottom: 14px;
     right: 14px;
