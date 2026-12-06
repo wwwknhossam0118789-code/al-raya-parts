@@ -29,6 +29,14 @@
     padding: 40px 0;
   }
 
+  .page-banner {
+    padding: 36px 0;
+  }
+
+  .page-banner h1 {
+    font-size: 1.6rem;
+  }
+
   /* الهيدر والنافبار */
   #navbar-placeholder {
     width: 100%;
@@ -73,29 +81,43 @@
     text-overflow: ellipsis;
   }
 
+  /* إظهار nav-actions لظهور زر القائمة وإخفاء أزرار الديسكتوب فقط */
   .navbar .nav-actions {
-    display: none;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .navbar .nav-actions .btn {
+    display: none !important;
   }
 
   .navbar .mobile-toggle {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
+    visibility: visible !important;
+    opacity: 1 !important;
     flex-shrink: 0;
     padding: 6px 11px;
     font-size: 1.25rem;
   }
 
+  .navbar nav {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+  }
+
   .navbar .nav-links {
     display: none;
-    position: static;
     width: 100%;
-    flex-basis: 100%;
-    background: var(--bg-carbon);
     flex-direction: column;
     gap: 8px;
     padding: 14px;
     margin-top: 8px;
+    background: var(--bg-carbon);
     border-radius: var(--radius-sm);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-bottom: 2px solid var(--primary-orange);
@@ -119,6 +141,10 @@
   .hero-title {
     font-size: 1.7rem;
     line-height: 1.3;
+  }
+
+  .hero-desc {
+    font-size: 0.98rem;
   }
 
   #home-quick-search {
@@ -153,7 +179,7 @@
     gap: 12px;
   }
 
-  /* الكروت والأزرار */
+  /* الكروت وأزرارها */
   .cards-grid {
     grid-template-columns: 1fr;
     gap: 16px;
